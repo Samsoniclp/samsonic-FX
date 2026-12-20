@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-">
+        <meta name="vewport"content="width=device-width inital-scale=1.0">
+        <title>Samsonc Forex Academy</title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box box-sizing: border-box;
+                font-family:Arial,sans-serif;
+            }
+            body{
+                background:#0d1220;
+                color: white;
+            }
+            header{
+                background: #111c30;
+                padding: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .logo{
+                color:#00d6a0;
+                font-size: 22px;
+                font-weight: bold;
+            }
+            header span{
+                color: #aaa; 
+                font-size: 13px;
+            }
+            nav{
+                display: flex;
+                flex-wrap: wrap;
+                background: #16243b;
+                padding: 10px;
+                gap: px;
+            }
+            nav button{
+                background: transparent;
+                color: white;
+                border: none;
+                padding: 12px;
+                cursor: pointer;
+            }
+            nav button:hover,nav button.active{
+                background: #00a92;
+                border radius:5px;
+            }
+            .container{
+                max-width: 1100px;
+                margin: auto;
+                padding: 25px;
+            }
+            .hero{
+                background: linear-gradient(120deg,#123b45,#17233c);
+                padding: 35px;
+                border-radius: 12px;
+                margin-bottom: 25px;
+            } 
+            .hero h1{
+                margin-bottom: 12px;
+            }
+            .hero p{
+                color: #c6d3dc;
+                line-height: 1.7;
+            }
+            .cards{
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+                gap: 15px;
+                margin: 20px 0;
+            }
+            .card{
+                background: #17243a;
+                padding: 22px;
+                border-radius: 10px;
+                border:1px solid #263650;
+            }
+            .card h3{
+                color: #00d6a0;
+                margin-bottom: 12px;
+            }
+            .card p{
+                color: #c4cbd5;
+                line-height: 1.6;
+            }
+            button,.action{
+                cursor: pointer;
+            }
+            .action{
+                background: #00b98a;
+                color: #061a16;
+                padding: 11px 16px;
+                border: none;
+                border-radius: 5px;
+                margin-top: 15px;
+                font-weight: bold;
+            }
+            .acton:hover{
+                background: #00e0a8;
+            }
+            .section{
+                display: none;
+            }
+            .section.active{
+                display: block;
+            }
+            .lesson{
+                background: #17243a;
+                padding: 20px;
+                margin: 15px 0;
+                border-radius: 8px;
+                line-height: 1.8;
+            }
+            .lesson h3{
+                color: #00d6a0;
+                margin-bottom: 10px;
+            }
+            input,select{
+                width: 100%;
+                padding: 12px;
+                margin: 10px;
+                border: 1px solid #41516a;
+                border-radius: 5px;
+                background: #0b1220;
+                color: white;
+            }
+            .option{
+                display: block;
+                background: #263650;
+                padding: 13px;
+                border-radius: 6px;
+                margin: 10px 0;
+                cursor: pointer;
+            }
+            .option:hover{
+                background: #344966;
+            }
+            #feedback{
+                margin-top: 15px;
+                line-height: 1.6;
+            }
+            footer{
+                text-align: center;
+                padding: 25px;
+                color: #8793a5;
+                margin-top: 30px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="logo">SAMSONIC FX</div>
+            <span>FOREX ACADEMY|Learn.practice.Grow</span>
+        </header>
+        <nav>
+            <button class="active"
+            onclick="showpage('home',this)">Home</button>
+            <button onclick="showpage('lessons',this)">lessons</button>
+            <button onclick="showpage('quiz',this)">Quizzes</button>
+            <button onclick="showpage('Calculator',this)">Calculator</button>
+            <button onclick="showpage('about',this)">about</button>
+        </nav>
+        <main class="container">
+            <section id="Home"class="section active">
+                <div class="hero">
+                    <h1>Welacom to Samsonic Forex Academy</h1>
+                    <p>
+                    Learn how the forex maret works,understand price acton and develop responsible
+                    trading skills.Your journey to become knowlegeable trader starts here.
+                    </p>
+                    <button class="acton"
+                    onclick="showpage('Lessons')">
+                    start Learning
+                </button>
+                </div>
+                <h2>Student Learning center</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>Forex Lessons</h3>
+                        <p>Learn Forex from bigginner to advanced concepts.</p>
+                    </div>
+                    <div class="card">
+                        <h3>knowledge test</h3>
+                        <p>Test your undestanding wth interactve quizzes</p>
+                        </div>
+                        <div class="card">
+                            <h3>Risk Calculator</h3>
+                            <p>practice calculating your risk before taking a trade</p>
+                        </div>
+                        <div class="card">
+                            <h3>Learning goal</h3>
+                            <p>Understand the market before risking real money/p>
+                        </div>
+                </div>
+            </section>
+            <section id="Lessons" class="section">
+                <h2>Forex Training Lessons</h2>
+                <div class="lesson">
+                    <h3>lesson 1:Introduction to Forex</h3>
+                    Forex s the global maret place where currencies are exchanged
+                    <p><b>Example:</b>EURUSD represents the euro against the US dollar</p>
+                    <p>When you buy EUR/USD you are buying euros and selling US dollar</p>
+                </div>
+                <div class="Lesson">
+                    <h3>Lesson 2:Candlesticks</h3>
+                    Candlesticks show price movement over a specific period of tme.
+                    <p><b>Bullsh Candle:</b>Prce closses above its open.</p>
+                    <p><b>Bearsh Candle:</b>Prce closes below its open.</p>
+                    <p><b>Wick:</b>Shows the high and low reached</p>
+                </div>
+                <div class="Lesson">
+                    <h3>Lesson 3:Maret Structure</h3>
+                    <p><b>Uptrend:</b>Higher highs and Lower lows</p>
+                    <p><b>Downtrend:</b>Lower Highs and Lower Lows</p>
+                    <p><b>Consoldaton:</b>Prce moves within a range:</p>
+                </div>
+                <div class="Lesson">
+                    <h3>Lesson 4:Support and Resistance</h3>
+                    Support is an area where buying interest may emerge.
+                    Ressitance is an area where selling interest may emerge.
+                    Always wait for confirmation rather than assuming price must reverse
+                </div>
+                <div class="Lesson">
+                    <h3>Lesson 5:Rs manangement</h3>
+                    Risk manangement helps protect trading capital.
+                    <p>Learn about stop loss,take profit,lot-size,risk-to reward ratio 
+                        and postion sizing.</p>
+                </div>
+                <div class="Lesson">
+                    <h3>Lesson 6:Fundamental Analysis</h3>
+                    Learn how economc events such as NFP CPI interest rate decisions
+                    and FOMC  can affect currency markets.
+                </div>
+            </section>
+            <section id="quiz" class="section">
+                <h2>Forex knowledge Quiz</h2>
+                <p>Choose the correct answer.</p>
+                <div class="Lesson">
+                    <h3 id="question">Question appears here</h3>
+                    <div id="options"></div>
+                    <p id="feedback"></p>
+                    <button class="action" onclick="nextQuestion()">
+                        Next question
+                    </button>
+                    <p id="score" style="margin-top: 15px;"></p>
+                </div>
+            </section>
+            <section id="Calculator" class="section">
+                <h2>Risk manangement Calculator</h2>
+                <p>>>Enter your account details to calculate your planned monetary Risk.</p>
+                <div class="Leesson">
+                    <label>Account Balance($</label>
+                    <input type="number" id="risk" placeholder="e.g.2"
+                    <button class="action" onclick="calculateRisk()">
+                        calculate Risk
+                    </button>
+                    <h3 id="result" style="margin-top: 20px;"></h3>
+                </div>
+            </section>
+            <section id="about" class="section">
+                <div class="hero">
+                    <h1>About Samsonic Forex Academy/h1>
+                        <p>
+                            Our mission is to equip students with Forex knowledge,
+                            technical analysis skills and proper risk manangement principles.
+                        </p>
+                </div>
+                <div class="lesson">
+                    <h3>Our Training Philosophy</h3>
+                    Learn first.Practice on demo.Understand risk.
+                    Never rush into live trading.
+                    <p>Ths academy provdes educatonal material not financial advice
+                         or guaranteed trading profits</p>
+                </div>
+            </section>
+            </main>
+            <footer id="contact">
+                2027 Samsonc Forex Academy|Educaton First.
+            </footer>
+            <script>
+                function showpage(page,button){
+                    document.querySelectorAll('.section').forEach(s=>{});
+                    if(button)button.classList.add('active');
+                }
+                const questions=[
+                    {
+                        q:"What does XAU/USD represent?",
+                        a:["Gold aganist US Dollar","Golg against Yen","Dollar against Pound"],
+                        correct:0,
+                        explanation:"XAU is the Gold and USD is the US dollar."
+                    },
+                    {
+                        q:"What s a ullsh candle?",
+                        a:["A candle that closses below its open","A candle that closses above its open",
+                        "A candle with no wick"],
+                        correct:1,
+                        explanation:"A bullish candle closses higher than its opening price."
+                    },
+                    {
+                        q:"what is a stop loss"
+                        a:["A tool to limit potental losses","A way to ncrease leverange","A depost metthod"],
+                        correct:0,
+                        explanation:"A stop loss is designed to closs a trade at a specifed loss level"
+                    },
+                    {
+                        q:"what forms an uptrend?",
+                        a:["Lower highs and lower lows", "Equal highs only","Higher highs and higher lows"]
+                        correct:2,
+                        explanation:"An uptrend generally forms higher highs and higher lows"
+                    },
+                    {
+                        q:"what does NFP measure?",
+                        a:["US non-farm payroll employment change","Gold price","European inflaton"],
+                        correct:0,
+                        explanation:"NFP reports changes n US non-farm payroll employment."
+                    }
+                ];
+                let current=0;
+                let ponts=0;
+                let answered=false;
+
+                function loadquestons(){
+                    answered=false;
+                    const q=questions[current];
+                    document.getElementById("question").textContent=
+                    (current+1)+"."+q.q;
+                    document.getElementById("feedback").textContent="";
+                    const area=document.getElementById("options");
+                    area.innerHTML="";
+                    q.a.forEach((answer,index)=>{
+
+                        const btn=document.createElement("button");
+                        btn.className="option";
+                        btn.style.width="100%";
+                        btn.style.color="white";
+                        btn.style.border="none";
+                        btn.textContent=answer;
+                        btn.onclick=()=>checkAnswer(index);
+                        area.appendChild(btn);
+                    });
+                    document.getElementById("score").textContent=
+                    "score:" + points;
+                }
+                function checkAnswer(choice){
+                    if(answered) return;
+                    answered=true;
+
+                    const q = questions[current];
+                    if(choice==q.correct){
+                        points++;
+                        document.getElementById("feedback").textContent="Correct!" + q.explanation;
+                    }
+                    document.getElementById("score").textContent=
+                    "Score: " + points+"/"+questions.length;
+                }
+                function nextQuestion(){
+                    if(!answered){
+                        document.getElementById("feedback").textContent=
+                        "please answer the question first.";
+                        return;
+                    }
+                    current++;
+                    if(current >=questions.length){
+                        document.getElementById("questons").textContent="Quiz completed!";
+                        document.getElementById("options").innerHTML="";
+                        document.getElementById("feedback").textContent=
+                        "You scored" + points + "out of" +
+                        questions.length + ".Well done!";
+                        document.getElementById("score").textContent="";
+                        const restart =document.createElement("button");
+                        restart.className="action";
+                        restart.textContent="Try Again";
+                        restart.onclick=()=>{
+                            current=0;
+                            points=0;
+                            loadquestons();
+                        };
+                        document.getElementById("options").appendChild(restart);
+                        return;
+                    }
+                    loadquestons();
+                }
+                function calculateRisk(){
+                    const Balance=
+                    Number(document.getElementById("balance").value);
+                    const risk=
+                    Number(document.getElementById("risk").value);
+
+                    if(balance <= 0||risk<= 0||risk>100||!Number.isFinite(balance) || !
+                Number.isFinite(risk)){
+                    document.getElementById("result").textContent=
+                    "Enter a valid balance and risk percentage.";
+                    return;
+                }
+                const amount=balance*risk/100;
+
+                document.getElementById("result").textContent=
+                "planned risk:$" + amount.toFixed(2);
+                }
+                loadquestons();
+                
+            </script>
+    </body>
+</html>
