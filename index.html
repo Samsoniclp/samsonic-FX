@@ -285,19 +285,19 @@
             </footer>
     <script>
         function showPage(page, button) {
-    document.querySelectorAll('.section').forEach(s => {
-        s.classList.remove('active');
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
     });
 
     document.getElementById(page).classList.add('active');
 
-    document.querySelectorAll('nav button').forEach(b => {
-        b.classList.remove('active');
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
     });
 
-    if (button) button.classList.add('active');
+    if (button) {button.classList.add('active');
 }
-
+        }
 const questions = [
     {
         q: "What does XAU/USD represent?",
@@ -471,129 +471,4 @@ loadQuestions();
 </script>
     </body>
 </html>
-              /*  
-function showpage(page,button){
-                    document.querySelectorAll('.section').forEach(s=>{});
-                    if(button)button.classList.add('active');
-                }
-                const questions=[
-                    {
-                        q:"What does XAU/USD represent?",
-                        a:["Gold aganist US Dollar","Golg against Yen","Dollar against Pound"],
-                        correct:0,
-                        explanation:"XAU is the Gold and USD is the US dollar."
-                    },
-                    {
-                        q:"What s a ullsh candle?",
-                        a:["A candle that closses below its open","A candle that closses above its open",
-                        "A candle with no wick"],
-                        correct:1,
-                        explanation:"A bullish candle closses higher than its opening price."
-                    },
-                    {
-                        q:"what is a stop loss"
-                        a:["A tool to limit potental losses","A way to ncrease leverange","A depost metthod"],
-                        correct:0,
-                        explanation:"A stop loss is designed to closs a trade at a specifed loss level"
-                    },
-                    {
-                        q:"what forms an uptrend?",
-                        a:["Lower highs and lower lows", "Equal highs only","Higher highs and higher lows"]
-                        correct:2,
-                        explanation:"An uptrend generally forms higher highs and higher lows"
-                    },
-                    {
-                        q:"what does NFP measure?",
-                        a:["US non-farm payroll employment change","Gold price","European inflaton"],
-                        correct:0,
-                        explanation:"NFP reports changes n US non-farm payroll employment."
-                    }
-                ];
-                let current=0;
-                let ponts=0;
-                let answered=false;
-
-                function loadquestons(){
-                    answered=false;
-                    const q=questions[current];
-                    document.getElementById("question").textContent=
-                    (current+1)+"."+q.q;
-                    document.getElementById("feedback").textContent="";
-                    const area=document.getElementById("options");
-                    area.innerHTML="";
-                    q.a.forEach((answer,index)=>{
-
-                        const btn=document.createElement("button");
-                        btn.className="option";
-                        btn.style.width="100%";
-                        btn.style.color="white";
-                        btn.style.border="none";
-                        btn.textContent=answer;
-                        btn.onclick=()=>checkAnswer(index);
-                        area.appendChild(btn);
-                    });
-                    document.getElementById("score").textContent=
-                    "score:" + points;
-                }
-                function checkAnswer(choice){
-                    if(answered) return;
-                    answered=true;
-
-                    const q = questions[current];
-                    if(choice==q.correct){
-                        points++;
-                        document.getElementById("feedback").textContent="Correct!" + q.explanation;
-                    }
-                    document.getElementById("score").textContent=
-                    "Score: " + points+"/"+questions.length;
-                }
-                function nextQuestion(){
-                    if(!answered){
-                        document.getElementById("feedback").textContent=
-                        "please answer the question first.";
-                        return;
-                    }
-                    current++;
-                    if(current >=questions.length){
-                        document.getElementById("questons").textContent="Quiz completed!";
-                        document.getElementById("options").innerHTML="";
-                        document.getElementById("feedback").textContent=
-                        "You scored" + points + "out of" +
-                        questions.length + ".Well done!";
-                        document.getElementById("score").textContent="";
-                        const restart =document.createElement("button");
-                        restart.className="action";
-                        restart.textContent="Try Again";
-                        restart.onclick=()=>{
-                            current=0;
-                            points=0;
-                            loadquestons();
-                        };
-                        document.getElementById("options").appendChild(restart);
-                        return;
-                    }
-                    loadquestons();
-                }
-                function calculateRisk(){
-                    const Balance=
-                    Number(document.getElementById("balance").value);
-                    const risk=
-                    Number(document.getElementById("risk").value);
-
-                    if(balance <= 0||risk<= 0||risk>100||!Number.isFinite(balance) || !
-                Number.isFinite(risk)){
-                    document.getElementById("result").textContent=
-                    "Enter a valid balance and risk percentage.";
-                    return;
-                }
-                const amount=balance*risk/100;
-
-                document.getElementById("result").textContent=
-                "planned risk:$" + amount.toFixed(2);
-                }
-                loadquestons();
-                
-            </script>
-    </body>
-</html> 
                         /*
