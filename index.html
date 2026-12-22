@@ -229,7 +229,7 @@
                 max-width:100%;
             }
             button{
-                main-height: 40px;
+                min-height: 40px;
             }
         </style>
     </head>
@@ -274,7 +274,7 @@
                         </div>
                         <div class="card">
                             <h3>Learning goal</h3>
-                            <p>Understand the market before risking real money/p>
+                            <p>Understand the market before risking real money</p>
                         </div>
                 </div>
             </section>
@@ -352,7 +352,7 @@
             </section>
             <section id="about" class="section">
                 <div class="hero">
-                    <h1>About Samsonic Forex Academy/h1>
+                    <h1>About Samsonic Forex Academy</h1>
                         <p>
                             Our mission is to equip students with Forex knowledge,
                             technical analysis skills and proper risk manangement principles.
@@ -370,21 +370,27 @@
             <footer id="contact">
                 2027 Samsonc Forex Academy|Educaton First.
             </footer>
-    <script>
-        function showPage(page, button) {
-    document.querySelectorAll('.section').forEach(section => {
-        section.classList.remove('active');
+       <script>
+       function showPage(page, button) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
     });
 
-    document.getElementById(page).classList.add('active');
+    const selectedPage = document.getElementById(page);
 
-    document.querySelectorAll('nav button').forEach(btn => {
-        btn.classList.remove('active');
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
     });
 
-    if (button) {button.classList.add('active');
+    if (button) {
+        button.classList.add("active");
+    }
 }
-        }
+
 const questions = [
     {
         q: "What does XAU/USD represent?",
@@ -410,7 +416,7 @@ const questions = [
             "A deposit method"
         ],
         correct: 0,
-        explanation: "A stop loss is designed to close a trade at a specified loss level."
+        explanation: "A stop loss is designed to limit potential losses."
     },
     {
         q: "What forms an uptrend?",
@@ -460,7 +466,9 @@ function loadQuestions() {
         btn.style.border = "none";
         btn.textContent = answer;
 
-        btn.onclick = () => checkAnswer(index);
+        btn.onclick = function () {
+            checkAnswer(index);
+        };
 
         area.appendChild(btn);
     });
@@ -517,7 +525,7 @@ function nextQuestion() {
         restart.className = "action";
         restart.textContent = "Try Again";
 
-        restart.onclick = () => {
+        restart.onclick = function () {
             current = 0;
             points = 0;
             loadQuestions();
@@ -529,13 +537,18 @@ function nextQuestion() {
 
     loadQuestions();
 }
-function calculateRisk() {
-    const balance =
-        Number(document.getElementById("balance").value);
 
-    const risk =
-        Number(document.getElementById("risk").value);
-    const risk=document.getElementByid("results");
+function calculateRisk() {
+    const balance = Number(
+        document.getElementById("balance").value
+    );
+
+    const risk = Number(
+        document.getElementById("risk").value
+    );
+
+    const result = document.getElementById("result");
+
     if (
         !Number.isFinite(balance) ||
         !Number.isFinite(risk) ||
@@ -543,22 +556,21 @@ function calculateRisk() {
         risk <= 0 ||
         risk > 100
     ) {
-        document.getElementById("result").textContent =
+        result.textContent =
             "Enter a valid balance and risk percentage.";
         return;
-        {
-            const amount=balance*risk/100;
-            result.textContent=
-                "You should risk:$"+amount.toFixed(2);
     }
 
     const amount = balance * risk / 100;
 
-    document.getElementById("result").textContent =
+    result.textContent =
         "Planned risk: $" + amount.toFixed(2);
 }
 
 loadQuestions();
+</script>
+    </body>
+</html>
 </script>
     </body>
 </html>
