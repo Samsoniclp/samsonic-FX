@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport"content="width=device-width inital-scale=1.0">
-        <title>Samsonc Forex Academy</title>
+        <title>Samsonic Forex Academy</title>
         <style>
             *{
                 margin: 0;
@@ -151,6 +151,77 @@
                 color: #8793a5;
                 margin-top: 30px;
             }
+
+@media screen and (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 5px;
+    }
+
+    nav button {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson {
+        padding: 16px;
+    }
+
+    input, select {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .action {
+        width: 100%;
+        padding: 13px;
+    }
+
+    footer {
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+
+    .logo {
+        font-size: 19px;
+    }
+
+    nav button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 21px;
+    }
+
+}
         </style>
     </head>
     <body>
@@ -169,7 +240,7 @@
         <main class="container">
             <section id="home"class="section active">
                 <div class="hero">
-                    <h1>Welacom to<span>Samsonic Forex Academy</span></h1>
+                    <h1>Welacom to <span>Samsonic Forex Academy</span></h1>
                     <p>
                     Learn how the forex maret works,understand price acton and develop responsible
                     trading skills.Your journey to become knowlegeable trader starts here.
@@ -459,6 +530,10 @@ function calculateRisk() {
         document.getElementById("result").textContent =
             "Enter a valid balance and risk percentage.";
         return;
+        {
+            const amount=balance*risk/100;
+            result.innerHTML=
+                "You should risk:$"+amount.toFixed(2);
     }
 
     const amount = balance * risk / 100;
