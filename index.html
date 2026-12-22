@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport"content="width=device-width inital-scale=1.0">
+        <meta name="viewport"content="width=device-width,inital-scale=1.0">
         <title>Samsonic Forex Academy</title>
         <style>
             *{
@@ -222,6 +222,15 @@
     }
 
 }
+            html{
+                scroll-behavior:smooth
+            }
+            input{
+                max-width:100%;
+            }
+            button{
+                main-height: 40px;
+            }
         </style>
     </head>
     <body>
@@ -233,7 +242,7 @@
             <button class="active"onclick="showPage('home',this)">Home</button>
             <button onclick="showPage('lessons',this)">Lessons</button>
             <button onclick="showPage('quiz',this)">Quizzes</button>
-            <button onclick="showPage('Calculator',this)">Calculator</button>
+            <button onclick="showPage('calculator',this)">Calculator</button>
             <button onclick="showPage('about',this)">About</button>
         </nav>
         <main class="container">
@@ -245,12 +254,12 @@
                     trading skills.Your journey to become knowlegeable trader starts here.
                     </p>
                     <button class="action"
-                    onclick="showPage('Lessons')">
+                    onclick="showPage('Lessons',this)">
                     start Learning
                 </button>
                 </div>
                 <h2>Student Learning center</h2>
-                <div class="grid">
+                <div class="cards">
                     <div class="card">
                         <h3>Forex Lessons</h3>
                         <p>Learn Forex from bigginner to advanced concepts.</p>
@@ -321,13 +330,20 @@
                     <p id="score" style="margin-top: 15px;"></p>
                 </div>
             </section>
-            <section id="Calculator" class="section">
+            <section id="calculator" class="section">
                 <h2>Risk manangement Calculator</h2>
                 <p>Calculate how much money you are willing to risk per trade.</p>
                 <div class="Lesson">
                     <label>Account Balance($</label>
                     <input type="number" id="balance"
                         placeholder="e.g.100"min"0" max="100" step="any">
+                    <label>Risk Percentage (%)</label>
+                    <iput type="number"
+                        id="risk"
+                        placeholder="Example:2"
+                        min="0"
+                        max="100"
+                        step="any"
                     <button class="action" onclick="calculateRisk()">
                         calculate Risk
                     </button>
@@ -519,7 +535,7 @@ function calculateRisk() {
 
     const risk =
         Number(document.getElementById("risk").value);
-
+    const risk=document.getElementByid("results");
     if (
         !Number.isFinite(balance) ||
         !Number.isFinite(risk) ||
@@ -532,7 +548,7 @@ function calculateRisk() {
         return;
         {
             const amount=balance*risk/100;
-            result.innerHTML=
+            result.textContent=
                 "You should risk:$"+amount.toFixed(2);
     }
 
