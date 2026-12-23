@@ -3,35 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Samsonic Forex Academy</title>
+<title>Samsonic FX Academy</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-:root {
-    --bg: #0b1220;
-    --panel: #111c30;
-    --card: #17243a;
-    --green: #00d6a0;
-    --text: #ffffff;
-    --muted: #aab6c8;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: #f1f5f9;
+    line-height: 1.7;
 }
 
 header {
-    background: var(--panel);
-    padding: 17px 6%;
+    background: #101a2b;
+    padding: 20px;
+    border-bottom: 1px solid #263750;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -42,270 +41,199 @@ header {
 .logo {
     font-size: 23px;
     font-weight: bold;
-    color: var(--green);
-}
-
-.logo span {
-    color: white;
+    color: #38bdf8;
 }
 
 nav {
     display: flex;
-    align-items: center;
-    gap: 8px;
     flex-wrap: wrap;
+    gap: 8px;
 }
 
 nav button {
     background: transparent;
     border: none;
     color: white;
-    padding: 10px 13px;
+    padding: 9px 12px;
     cursor: pointer;
-    border-radius: 5px;
+    font-size: 14px;
+    border-radius: 6px;
 }
 
 nav button:hover,
 nav button.active {
-    background: #087e66;
-}
-
-.nav-actions {
-    display: flex;
-    gap: 10px;
-}
-
-button {
-    cursor: pointer;
-}
-
-.btn {
-    padding: 11px 18px;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    background: var(--green);
-    color: #061a16;
-}
-
-.btn:hover {
-    background: #00f0b3;
-}
-
-.btn-outline {
-    background: transparent;
-    border: 1px solid var(--green);
-    color: var(--green);
-}
-
-.btn-outline:hover {
-    background: var(--green);
-    color: #061a16;
+    background: #0ea5e9;
 }
 
 .container {
-    width: 90%;
-    max-width: 1150px;
+    max-width: 1100px;
     margin: auto;
+    padding: 30px 20px;
 }
 
-.page {
+.section {
     display: none;
-    padding: 35px 0;
+    animation: appear 0.3s ease;
 }
 
-.page.active {
+.section.active {
     display: block;
 }
 
-.hero {
-    min-height: 380px;
-    padding: 65px 40px;
-    border-radius: 14px;
-    background: linear-gradient(120deg, #123b45, #17243a);
-    display: flex;
-    align-items: center;
-    margin-bottom: 35px;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.hero-content {
-    max-width: 650px;
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #10243e, #111827);
+    border-radius: 15px;
+    margin-bottom: 30px;
 }
 
 .hero h1 {
     font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.2;
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
-.hero h1 span {
-    color: var(--green);
+.hero span {
+    color: #38bdf8;
 }
 
 .hero p {
-    color: #c6d3dc;
-    margin-bottom: 23px;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #cbd5e1;
 }
 
-.tag {
-    color: var(--green);
+.action {
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
     font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+}
+
+.action:hover {
+    background: #0284c7;
 }
 
 h2 {
+    color: #38bdf8;
     margin-bottom: 20px;
+    font-size: 28px;
 }
 
-.section-intro {
-    color: var(--muted);
-    margin-bottom: 25px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 18px;
-    margin: 25px 0;
-}
-
-.card {
-    background: var(--card);
-    border: 1px solid #293b55;
-    padding: 24px;
-    border-radius: 10px;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: var(--green);
-}
-
-.card h3 {
-    color: var(--green);
+h3 {
+    color: #7dd3fc;
     margin-bottom: 10px;
 }
 
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #111c2e;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    padding: 22px;
+}
+
 .card p {
-    color: var(--muted);
-    margin-bottom: 15px;
-}
-
-.card .btn {
-    margin-top: 8px;
-}
-
-.icon {
-    font-size: 30px;
-    margin-bottom: 12px;
+    color: #cbd5e1;
 }
 
 .lesson {
-    background: var(--card);
-    padding: 22px;
-    margin: 15px 0;
-    border-radius: 9px;
-    border-left: 3px solid var(--green);
+    margin-bottom: 18px;
 }
 
 .lesson h3 {
-    color: var(--green);
     margin-bottom: 8px;
 }
 
-.price {
-    font-size: 32px;
-    color: var(--green);
-    font-weight: bold;
-    margin: 15px 0;
-}
-
-ul {
-    padding-left: 20px;
-    color: var(--muted);
-    margin: 15px 0;
-}
-
-li {
-    margin: 7px 0;
-}
-
-.highlight {
-    border: 1px solid var(--green);
-}
-
-form {
-    max-width: 500px;
-    background: var(--card);
+.quiz-box,
+.calculator {
+    background: #111c2e;
+    border: 1px solid #263750;
     padding: 25px;
-    border-radius: 10px;
-    margin-top: 20px;
+    border-radius: 12px;
+    max-width: 700px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 7px;
+    border: 1px solid #34445d;
+    background: #1a2940;
+    color: white;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #263b59;
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 18px;
+    background: #080d18;
+    border: 1px solid #34445d;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
 }
 
 label {
-    display: block;
-    margin-top: 13px;
+    color: #cbd5e1;
 }
 
-input, select {
-    width: 100%;
-    padding: 13px;
-    background: var(--bg);
-    border: 1px solid #41516a;
-    color: white;
-    border-radius: 5px;
-    margin-top: 7px;
-}
-
-form .btn {
-    width: 100%;
-    margin-top: 20px;
-}
-
-.notice {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 12px;
+#feedback, #result {
+    margin: 15px 0;
+    color: #7dd3fc;
+    font-weight: bold;
 }
 
 footer {
-    background: var(--panel);
-    padding: 30px 6%;
     text-align: center;
-    color: var(--muted);
-    margin-top: 50px;
+    padding: 25px;
+    background: #101a2b;
+    margin-top: 40px;
+    color: #94a3b8;
 }
 
-footer strong {
-    color: var(--green);
-}
-
-@media(max-width: 750px) {
-    header {
+@media(max-width: 600px) {
+    .nav-container {
         flex-direction: column;
-        align-items: flex-start;
     }
 
     nav {
-        width: 100%;
-    }
-
-    nav button {
-        padding: 9px;
-    }
-
-    .nav-actions {
-        width: 100%;
+        justify-content: center;
     }
 
     .hero {
-        padding: 40px 22px;
+        padding: 50px 15px;
     }
 
-    .hero h1 {
-        font-size: 32px;
+    .container {
+        padding: 22px 15px;
     }
 }
 </style>
@@ -314,556 +242,424 @@ footer strong {
 <body>
 
 <header>
+    <div class="nav-container">
+        <div class="logo">SAMSONIC FX</div>
 
-    <div class="logo">
-        SAMSONIC <span>FX</span>
+        <nav>
+            <button class="active" onclick="showPage('home', this)">Home</button>
+            <button onclick="showPage('lessons', this)">Lessons</button>
+            <button onclick="showPage('quiz', this)">Quizzes</button>
+            <button onclick="showPage('calculator', this)">Calculator</button>
+            <button onclick="showPage('about', this)">About</button>
+        </nav>
     </div>
-
-    <nav>
-        <button class="active" onclick="showPage('home',this)">Home</button>
-        <button onclick="showPage('courses',this)">Courses</button>
-        <button onclick="showPage('membership',this)">Membership</button>
-        <button onclick="showPage('about',this)">About</button>
-    </nav>
-
-    <div class="nav-actions">
-        <button class="btn btn-outline"
-        onclick="showPage('login')">Login</button>
-
-        <button class="btn"
-        onclick="showPage('register')">Join Academy</button>
-    </div>
-
 </header>
 
 <main class="container">
 
-<!-- HOME PAGE -->
+    <!-- HOME PAGE -->
+    <section id="home" class="section active">
 
-<section id="home" class="page active">
-
-    <div class="hero">
-        <div class="hero-content">
-
-            <div class="tag">WELCOME TO SAMSONIC FX</div>
-
-            <h1>
-                Master The Markets.
-                <span>Build Your Knowledge.</span>
-            </h1>
+        <div class="hero">
+            <h1>Welcome to <span>Samsonic FX Academy</span></h1>
 
             <p>
-                Welcome to Samsonic Forex Academy.
-                Learn Forex trading from the foundations
-                to advanced market analysis through
-                structured lessons and practical exercises.
+                Learn how the Forex market works, understand price action,
+                master technical analysis and develop responsible trading skills.
+                Your journey to becoming a knowledgeable trader starts here.
             </p>
 
-            <button class="btn"
-            onclick="showPage('register')">
-                Get Started
-            </button>
-
-            <button class="btn btn-outline"
-            onclick="showPage('courses')">
-                Explore Courses
-            </button>
-
-        </div>
-    </div>
-
-    <h2>Explore Our Academy</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">📚</div>
-            <h3>Forex Education</h3>
-            <p>
-                Learn Forex from beginner to advanced level
-                with structured educational materials.
-            </p>
-            <button class="btn"
-            onclick="showPage('courses')">
-                View Courses
+            <button class="action" onclick="showPage('lessons')">
+                Start Learning
             </button>
         </div>
 
-        <div class="card">
-            <div class="icon">📊</div>
-            <h3>Practical Training</h3>
+        <h2>Student Learning Centre</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Forex Lessons</h3>
+                <p>Learn Forex from beginner to advanced concepts.</p>
+            </div>
+
+            <div class="card">
+                <h3>Knowledge Test</h3>
+                <p>Test your understanding with interactive quizzes.</p>
+            </div>
+
+            <div class="card">
+                <h3>Risk Calculator</h3>
+                <p>Practice calculating your trading risk before entering a trade.</p>
+            </div>
+
+            <div class="card">
+                <h3>Learning Goal</h3>
+                <p>Understand the market before risking real money.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LESSONS PAGE -->
+    <section id="lessons" class="section">
+
+        <h2>Forex Training Lessons</h2>
+
+        <div class="card lesson">
+            <h3>Lesson 1: Introduction to Forex</h3>
             <p>
-                Understand candlesticks, market structure
-                and technical analysis through exercises.
+                Forex is the global marketplace where currencies are exchanged.
+                Traders buy one currency while selling another.
             </p>
-            <button class="btn"
-            onclick="showPage('courses')">
-                Start Practising
-            </button>
+            <p><b>Example:</b> EUR/USD represents the Euro against the US Dollar.</p>
         </div>
 
-        <div class="card">
-            <div class="icon">📝</div>
-            <h3>Examinations</h3>
-            <p>
-                Test your knowledge through assessments
-                and interactive Forex quizzes.
-            </p>
-            <button class="btn"
-            onclick="showPage('register')">
-                Join Academy
-            </button>
+        <div class="card lesson">
+            <h3>Lesson 2: Candlesticks</h3>
+            <p>Candlesticks show price movement over a specific period of time.</p>
+            <p><b>Bullish candle:</b> Price closes above its opening price.</p>
+            <p><b>Bearish candle:</b> Price closes below its opening price.</p>
+            <p><b>Wick:</b> Shows the highest and lowest prices reached.</p>
         </div>
 
-        <div class="card">
-            <div class="icon">🎓</div>
-            <h3>Student Development</h3>
+        <div class="card lesson">
+            <h3>Lesson 3: Market Structure</h3>
+            <p><b>Uptrend:</b> Higher highs and higher lows.</p>
+            <p><b>Downtrend:</b> Lower highs and lower lows.</p>
+            <p><b>Consolidation:</b> Price moves within a range.</p>
+        </div>
+
+        <div class="card lesson">
+            <h3>Lesson 4: Support and Resistance</h3>
             <p>
-                Develop discipline, analytical thinking
-                and responsible trading habits.
+                Support is an area where buying interest may emerge.
+                Resistance is an area where selling interest may emerge.
+                Wait for confirmation rather than assuming price must reverse.
             </p>
         </div>
 
-    </div>
-
-    <div class="lesson">
-        <h2>Our Learning Philosophy</h2>
-        <p>
-            Learn first. Practise on demo. Understand risk.
-            Develop discipline before entering live markets.
-        </p>
-    </div>
-
-</section>
-
-
-<!-- COURSES PAGE -->
-
-<section id="courses" class="page">
-
-    <h2>Our Forex Courses</h2>
-
-    <p class="section-intro">
-        Follow our structured learning programme
-        from beginner to advanced level.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">📖</div>
-            <h3>Module 1: Forex Foundations</h3>
-            <p>Lessons 1–5</p>
-            <ul>
-                <li>Introduction to Forex</li>
-                <li>Currency pairs</li>
-                <li>Pips and lot sizes</li>
-                <li>Trading sessions</li>
-                <li>Spread and leverage</li>
-            </ul>
-            <button class="btn"
-            onclick="showPage('register')">
-                Access Course
-            </button>
-        </div>
-
-        <div class="card">
-            <div class="icon">🕯️</div>
-            <h3>Module 2: Candlestick Analysis</h3>
-            <p>Lessons 6–10</p>
-            <ul>
-                <li>Candlestick anatomy</li>
-                <li>Bullish and bearish candles</li>
-                <li>Engulfing patterns</li>
-                <li>Pin bars</li>
-                <li>Reversal patterns</li>
-            </ul>
-            <button class="btn"
-            onclick="showPage('register')">
-                Access Course
-            </button>
-        </div>
-
-        <div class="card">
-            <div class="icon">📈</div>
-            <h3>Module 3: Market Structure</h3>
-            <p>Lessons 11–15</p>
-            <ul>
-                <li>Higher highs and higher lows</li>
-                <li>Lower highs and lower lows</li>
-                <li>Break of structure</li>
-                <li>Change of character</li>
-                <li>Consolidation</li>
-            </ul>
-            <button class="btn"
-            onclick="showPage('register')">
-                Access Course
-            </button>
-        </div>
-
-        <div class="card">
-            <div class="icon">📉</div>
-            <h3>Module 4: Technical Analysis</h3>
-            <p>Lessons 16–20</p>
-            <ul>
-                <li>Support and resistance</li>
-                <li>Trendlines</li>
-                <li>Supply and demand</li>
-                <li>Technical indicators</li>
-                <li>Chart analysis</li>
-            </ul>
-            <button class="btn"
-            onclick="showPage('register')">
-                Access Course
-            </button>
-        </div>
-
-        <div class="card">
-            <div class="icon">💹</div>
-            <h3>Module 5: Advanced Concepts</h3>
-            <p>Lessons 21–25</p>
-            <ul>
-                <li>Fair Value Gaps</li>
-                <li>Liquidity</li>
-                <li>Order blocks</li>
-                <li>Market imbalances</li>
-                <li>Trading strategies</li>
-            </ul>
-            <button class="btn"
-            onclick="showPage('register')">
-                Access Course
-            </button>
-        </div>
-
-        <div class="card">
-            <div class="icon">🛡️</div>
-            <h3>Module 6: Risk and Psychology</h3>
-            <p>Lessons 26–30</p>
-            <ul>
-                <li>Risk management</li>
-                <li>Position sizing</li>
-                <li>Risk-to-reward ratio</li>
-                <li>Trading psychology</li>
-                <li>Trading discipline</li>
-            </ul>
-            <button class="btn"
-            onclick="showPage('register')">
-                Access Course
-            </button>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- MEMBERSHIP PAGE -->
-
-<section id="membership" class="page">
-
-    <h2>Academy Membership</h2>
-
-    <p class="section-intro">
-        Choose the learning experience that suits your goals.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Free Membership</h3>
-
-            <div class="price">$0</div>
-
-            <ul>
-                <li>Introductory Forex lessons</li>
-                <li>Selected quizzes</li>
-                <li>Basic risk calculator</li>
-                <li>Student account</li>
-                <li>Basic progress tracking</li>
-            </ul>
-
-            <button class="btn"
-            onclick="showPage('register')">
-                Join Free
-            </button>
-        </div>
-
-        <div class="card highlight">
-            <h3>Premium Membership</h3>
-
-            <div class="price">$9.99/month</div>
-
-            <ul>
-                <li>Everything in Free</li>
-                <li>Advanced Forex lessons</li>
-                <li>Full examinations</li>
-                <li>Advanced practical exercises</li>
-                <li>Downloadable materials</li>
-            </ul>
-
-            <button class="btn"
-            onclick="showPage('register')">
-                Explore Premium
-            </button>
-        </div>
-
-        <div class="card">
-            <h3>Mentorship Membership</h3>
-
-            <div class="price">$29.99/month</div>
-
-            <ul>
-                <li>Everything in Premium</li>
-                <li>Group learning sessions</li>
-                <li>Educational workshops</li>
-                <li>Instructor feedback</li>
-                <li>Structured mentorship</li>
-            </ul>
-
-            <button class="btn"
-            onclick="showPage('register')">
-                Explore Mentorship
-            </button>
-        </div>
-
-    </div>
-
-    <p class="notice">
-        Prices are proposed and subject to confirmation.
-        Paid subscriptions are not yet activated.
-    </p>
-
-</section>
-
-
-<!-- ABOUT PAGE -->
-
-<section id="about" class="page">
-
-    <div class="hero">
-        <div class="hero-content">
-
-            <div class="tag">ABOUT OUR INSTITUTION</div>
-
-            <h1>
-                Welcome to
-                <span>Samsonic Forex Academy</span>
-            </h1>
-
+        <div class="card lesson">
+            <h3>Lesson 5: Risk Management</h3>
             <p>
-                We are building an international educational
-                platform dedicated to practical Forex
-                knowledge and responsible trading education.
+                Risk management helps protect trading capital.
+                Learn about stop loss, take profit, lot size,
+                risk-to-reward ratio and position sizing.
+            </p>
+        </div>
+
+        <div class="card lesson">
+            <h3>Lesson 6: Fundamental Analysis</h3>
+            <p>
+                Learn how economic events such as NFP, CPI,
+                interest rate decisions and FOMC can affect currency markets.
+            </p>
+        </div>
+
+        <div class="card lesson">
+            <h3>Lesson 7: Trading Psychology</h3>
+            <p>
+                Learn discipline, patience, emotional control and how
+                to avoid revenge trading and overtrading.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="quiz" class="section">
+
+        <h2>Forex Knowledge Quiz</h2>
+
+        <div class="quiz-box">
+            <p>Choose the correct answer.</p>
+
+            <h3 id="question">Question appears here</h3>
+
+            <div id="options"></div>
+
+            <p id="feedback"></p>
+            <p id="score">Score: 0</p>
+
+            <button class="action" id="nextButton" onclick="nextQuestion()">
+                Next Question
+            </button>
+        </div>
+    </section>
+
+    <!-- CALCULATOR PAGE -->
+    <section id="calculator" class="section">
+
+        <h2>Risk Management Calculator</h2>
+
+        <div class="calculator">
+
+            <p>Enter your account details to calculate your planned monetary risk.</p>
+
+            <label for="balance">Account Balance ($)</label>
+            <input type="number" id="balance" placeholder="Example: 100" min="0.01" step="any">
+
+            <label for="risk">Risk Percentage (%)</label>
+            <input type="number" id="risk" placeholder="Example: 2" min="0.01" max="100" step="any">
+
+            <button class="action" onclick="calculateRisk()">
+                Calculate Risk
+            </button>
+
+            <p id="result"></p>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="section">
+
+        <h2>About Samsonic FX Academy</h2>
+
+        <div class="card">
+            <p>
+                Samsonic FX Academy is an educational platform designed
+                to equip students with Forex knowledge, technical analysis
+                skills and proper risk management principles.
             </p>
 
+            <br>
+
+            <h3>Our Mission</h3>
+            <p>
+                To make Forex education easier to understand and accessible
+                to aspiring traders.
+            </p>
+
+            <br>
+
+            <h3>Our Training Philosophy</h3>
+            <p>
+                Learn first. Practice on demo. Understand risk.
+                Never rush into live trading.
+            </p>
+
+            <br>
+
+            <h3>Important Notice</h3>
+            <p>
+                This academy provides educational material only.
+                It does not provide guaranteed trading profits or
+                personalized financial advice. Forex trading involves risk.
+            </p>
         </div>
-    </div>
-
-    <div class="lesson">
-        <h2>Our Vision</h2>
-        <p>
-            To become a trusted global destination for
-            accessible, practical and responsible
-            Forex education.
-        </p>
-    </div>
-
-    <div class="lesson">
-        <h2>Our Mission</h2>
-        <p>
-            To empower learners worldwide with the
-            knowledge, analytical skills and discipline
-            required to understand financial markets.
-        </p>
-    </div>
-
-    <div class="lesson">
-        <h2>Our Core Values</h2>
-        <ul>
-            <li>Education before profits.</li>
-            <li>Discipline before opportunity.</li>
-            <li>Risk management before trading.</li>
-            <li>Integrity and transparency.</li>
-            <li>Practical learning before live trading.</li>
-        </ul>
-    </div>
-
-</section>
-
-
-<!-- REGISTRATION PAGE -->
-
-<section id="register" class="page">
-
-    <h2>Join Samsonic Forex Academy</h2>
-
-    <p class="section-intro">
-        Begin your Forex learning journey with us.
-    </p>
-
-    <form id="registerForm">
-
-        <label>Full Name</label>
-        <input type="text" placeholder="Enter your full name"
-        required>
-
-        <label>Email Address</label>
-        <input type="email" placeholder="Enter your email"
-        required>
-
-        <label>Country</label>
-        <input type="text" placeholder="Your country"
-        required>
-
-        <label>Choose Membership</label>
-        <select required>
-            <option value="">Select membership</option>
-            <option value="free">Free Student</option>
-            <option value="premium">Premium Student</option>
-            <option value="mentorship">Mentorship Student</option>
-        </select>
-
-        <button type="submit" class="btn">
-            Continue Registration
-        </button>
-
-        <p class="notice">
-            Registration will be activated after we connect
-            the secure backend.
-        </p>
-
-    </form>
-
-</section>
-
-
-<!-- LOGIN PAGE -->
-
-<section id="login" class="page">
-
-    <h2>Student Login</h2>
-
-    <p class="section-intro">
-        Welcome back to Samsonic Forex Academy.
-    </p>
-
-    <form id="loginForm">
-
-        <label>Email Address</label>
-        <input type="email" placeholder="Enter your email"
-        required>
-
-        <label>Password</label>
-        <input type="password" placeholder="Enter password"
-        required>
-
-        <button type="submit" class="btn">
-            Login
-        </button>
-
-        <p class="notice">
-            Secure login will be activated when backend
-            authentication is connected.
-        </p>
-
-    </form>
-
-</section>
+    </section>
 
 </main>
 
-
 <footer>
-
-    <h3><strong>SAMSONIC FX</strong></h3>
-
-    <p>Learn. Practise. Understand. Grow.</p>
-
-    <p>
-        © 2026 Samsonic Forex Academy.
-        All rights reserved.
-    </p>
-
-    <p class="notice">
-        Educational content only. Forex trading involves risk.
-        No profits are guaranteed.
-    </p>
-
+    © 2026 Samsonic FX Academy | Education First.
 </footer>
-
 
 <script>
 
 // PAGE NAVIGATION
-
 function showPage(page, button) {
-
-    const selectedPage = document.getElementById(page);
-
-    if (!selectedPage) {
-        console.error("Page not found:", page);
-        return;
-    }
-
-    document.querySelectorAll(".page").forEach(section => {
-        section.classList.remove("active");
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
     });
 
-    selectedPage.classList.add("active");
+    document.getElementById(page).classList.add('active');
 
-    document.querySelectorAll("nav button").forEach(btn => {
-        btn.classList.remove("active");
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
     });
 
     if (button) {
-        button.classList.add("active");
-    } else {
-        const navButton = document.querySelector(
-            'nav button[onclick*="' + page + '"]'
-        );
-
-        if (navButton) {
-            navButton.classList.add("active");
-        }
+        button.classList.add('active');
     }
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo(0, 0);
 }
 
-
-// TEMPORARY REGISTRATION HANDLER
-
-document.getElementById("registerForm").addEventListener(
-    "submit", function(event) {
-
-        event.preventDefault();
-
-        alert(
-            "The registration interface is ready. " +
-            "We still need to connect the secure database."
-        );
-
+// QUIZ QUESTIONS
+const questions = [
+    {
+        q: "What does XAU/USD represent?",
+        a: [
+            "Gold against US Dollar",
+            "Gold against Yen",
+            "Dollar against Pound"
+        ],
+        correct: 0,
+        explanation: "XAU represents Gold and USD represents the US Dollar."
+    },
+    {
+        q: "What is a bullish candle?",
+        a: [
+            "A candle that closes below its open",
+            "A candle that closes above its open",
+            "A candle with no wick"
+        ],
+        correct: 1,
+        explanation: "A bullish candle closes higher than its opening price."
+    },
+    {
+        q: "What is a stop loss?",
+        a: [
+            "A tool designed to limit potential losses",
+            "A way to increase leverage",
+            "A deposit method"
+        ],
+        correct: 0,
+        explanation: "A stop loss helps limit losses by closing a trade at a specified price."
+    },
+    {
+        q: "What generally forms an uptrend?",
+        a: [
+            "Lower highs and lower lows",
+            "Equal highs only",
+            "Higher highs and higher lows"
+        ],
+        correct: 2,
+        explanation: "An uptrend generally forms higher highs and higher lows."
+    },
+    {
+        q: "What does NFP measure?",
+        a: [
+            "US non-farm payroll employment change",
+            "Gold price",
+            "European inflation"
+        ],
+        correct: 0,
+        explanation: "NFP reports changes in US non-farm payroll employment."
     }
-);
+];
 
+let current = 0;
+let points = 0;
+let answered = false;
 
-// TEMPORARY LOGIN HANDLER
+function loadQuestions() {
+    answered = false;
 
-document.getElementById("loginForm").addEventListener(
-    "submit", function(event) {
+    const q = questions[current];
 
-        event.preventDefault();
+    document.getElementById("question").textContent =
+        (current + 1) + ". " + q.q;
 
-        alert(
-            "Student authentication will be activated " +
-            "when we connect the backend."
-        );
+    document.getElementById("feedback").textContent = "";
 
+    const area = document.getElementById("options");
+    area.innerHTML = "";
+
+    q.a.forEach((answer, index) => {
+        const btn = document.createElement("button");
+
+        btn.className = "option";
+        btn.textContent = answer;
+
+        btn.onclick = () => checkAnswer(index);
+
+        area.appendChild(btn);
+    });
+
+    document.getElementById("score").textContent =
+        "Score: " + points + "/" + questions.length;
+
+    document.getElementById("nextButton").textContent =
+        "Next Question";
+}
+
+function checkAnswer(choice) {
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[current];
+
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+    });
+
+    if (choice === q.correct) {
+        points++;
+
+        document.getElementById("feedback").textContent =
+            "Correct! " + q.explanation;
+    } else {
+        document.getElementById("feedback").textContent =
+            "Incorrect. " + q.explanation;
     }
-);
+
+    document.getElementById("score").textContent =
+        "Score: " + points + "/" + questions.length;
+
+    document.getElementById("nextButton").textContent =
+        current === questions.length - 1 ? "Finish Quiz" : "Next Question";
+}
+
+function nextQuestion() {
+    if (!answered) {
+        document.getElementById("feedback").textContent =
+            "Please answer the question first.";
+        return;
+    }
+
+    current++;
+
+    if (current >= questions.length) {
+        document.getElementById("question").textContent =
+            "Quiz Completed!";
+
+        document.getElementById("options").innerHTML = "";
+
+        document.getElementById("feedback").textContent =
+            "You scored " + points + " out of " + questions.length + ". Well done!";
+
+        document.getElementById("score").textContent = "";
+
+        document.getElementById("nextButton").textContent =
+            "Try Again";
+
+        document.getElementById("nextButton").onclick = restartQuiz;
+
+        return;
+    }
+
+    loadQuestions();
+}
+
+function restartQuiz() {
+    current = 0;
+    points = 0;
+
+    document.getElementById("nextButton").onclick = nextQuestion;
+
+    loadQuestions();
+}
+
+// RISK CALCULATOR
+function calculateRisk() {
+    const balance = Number(document.getElementById("balance").value);
+    const risk = Number(document.getElementById("risk").value);
+
+    const result = document.getElementById("result");
+
+    if (
+        !Number.isFinite(balance) ||
+        !Number.isFinite(risk) ||
+        balance <= 0 ||
+        risk <= 0 ||
+        risk > 100
+    ) {
+        result.textContent =
+            "Please enter a valid balance and a risk percentage above 0 and up to 100.";
+        return;
+    }
+
+    const amount = balance * risk / 100;
+
+    result.textContent =
+        "Your planned monetary risk is: $" + amount.toFixed(2);
+}
+
+// START QUIZ
+loadQuestions();
 
 </script>
 
